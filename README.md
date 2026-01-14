@@ -213,7 +213,7 @@ image_001,G,45.2,1234,120.5,340.2,B,,890,230.8,410.5,...
 **Quality Codes:**
 - `G` (Good): High-quality object with area measurement (used for adaptive patching)
 - `B` (Bad): Lower quality but valid object
-- `S` (Suspect): Possible object (still used in training)
+- `S` (Saturated): Bright object (still used in training)
 
 ## Configuration (AppConfig class)
 
@@ -245,7 +245,6 @@ class AppConfig:
     LEARNING_RATE = 1e-4
 ```
 
-### Preprocessing Settings
 
 ```python
     # Enable/Disable
@@ -285,7 +284,9 @@ class AppConfig:
     GENERATE_NEGATIVES_EVEN_IF_NO_POSITIVES = True
     MIN_NEGATIVES_IF_NO_POSITIVES = 10
 ```
-
+Notes about patches extraction: 
+There are x times as many negative examples as positive and 50% of negative examples are "bright". The amount of actually sampled pixels is a circle based on the "Area" value in FIJITA CSV, if the quality is good. If the EB quality is bad, then a default radius is used.
+### Preprocessing Settings
 ### Loss Function Configuration
 
 ```python
